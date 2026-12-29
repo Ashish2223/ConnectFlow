@@ -2,15 +2,19 @@
 
 **[Launch the interactive demo](https://ashish2223.github.io/ConnectFlow/)** · [View test results](docs/VALIDATION.md) · [Run locally](#quick-start-on-windows)
 
-ConnectFlow helps support teams handle late deliveries. It looks up an order, previews the proposed actions and waits for approval before creating a ticket, alerting logistics or saving a reply draft.
+**ConnectFlow is an AI-assisted workflow tool for support teams handling delayed orders.** It brings order lookup, ticket creation, logistics alerts and customer reply drafts into one review queue.
 
-### Try a failed delivery alert
+An agent can describe a rule in plain English, such as “If a delivery is late, open a ticket and draft a reply without notifying logistics.” The optional Groq planner proposes the steps, FastAPI validates them, and the agent can edit the rule before saving it. Each matching order requires approval.
+
+**What happens if a service times out?** In a [simulated HTTP 504 test](docs/VALIDATION.md), the help desk saved a ticket but lost the confirmation. ConnectFlow retried with the same action key and received the original ticket number. The agent could continue without opening a second ticket.
+
+## Try the recovery demo
 
 1. Select **Neil Das** in the run queue and open **Activity log**. The ticket was saved before the logistics service went offline.
 2. Click **Retry failed step**. The workflow resumes at the alert and keeps the original ticket.
 3. Open **Outbox** and find run **#4**. You should see one ticket, one alert and one reply draft.
 
-The public demo runs in your browser with fictional orders. Refresh to reset it. You can also open `docs/index.html` offline. The local Python app adds a webhook API, SQLite storage, optional Groq planning and a separately confirmed Slack export.
+The **browser demo** uses fictional orders and simulated services. Refresh to reset it or open `docs/index.html` offline. The **local FastAPI app** adds webhook intake, SQLite storage and optional Groq planning. Sending an alert to a real Slack channel requires separate confirmation.
 
 ## How a run works
 
