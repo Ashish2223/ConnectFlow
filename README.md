@@ -1,10 +1,16 @@
 # ConnectFlow
 
-A local operations console for delayed deliveries. A shop sends a complaint to a webhook. ConnectFlow checks the order, previews the proposed response and waits for an operator before creating a ticket, alerting logistics or saving a reply draft.
+**[Launch the interactive demo](https://ashish2223.github.io/ConnectFlow/)** · [View test results](docs/VALIDATION.md) · [Run locally](#quick-start-on-windows)
 
-**Try it in a browser.** Download the source and open [the standalone demo](docs/index.html) in a browser. It works with fictional orders, requires no account and resets on refresh. For the actual HTTP API and persistent state, follow the setup below.
+ConnectFlow helps support teams handle late deliveries. It looks up an order, previews the proposed actions and waits for approval before creating a ticket, alerting logistics or saving a reply draft.
 
-**Try the failure case first.** Select Neil Das in the queue. Open **Activity log** to see the original ticket receipt and two failed retries. Click **Retry failed step**, then open **Outbox**. Filter visually by run number. There should be one ticket, one alert and one reply draft for that run.
+### Try a failed delivery alert
+
+1. Select **Neil Das** in the run queue and open **Activity log**. The ticket was saved before the logistics service went offline.
+2. Click **Retry failed step**. The workflow resumes at the alert and keeps the original ticket.
+3. Open **Outbox** and find run **#4**. You should see one ticket, one alert and one reply draft.
+
+The public demo runs in your browser with fictional orders. Refresh to reset it. You can also open `docs/index.html` offline. The local Python app adds a webhook API, SQLite storage, optional Groq planning and a separately confirmed Slack export.
 
 ## How a run works
 
