@@ -1,0 +1,18 @@
+CONNECTFLOW    |    Local portfolio demo
+
+1. Extract the complete ZIP to a folder on your Windows computer.
+2. Install Python 3.12 if necessary. Double-click start.bat.
+3. Allow the first run to install dependencies. Keep the terminal open.
+4. Open http://127.0.0.1:8765 if the browser does not open automatically.
+5. Select Mira Shah and expand the three proposed actions. Choose Approve & run.
+6. Select Neil Das and click Retry failed step. Check the Outbox for one ticket.
+
+The default app only uses simulated orders and local actions.
+No Codex, Docker, account or AI key is needed. Stop with Ctrl+C.
+For setup help, read README.md. For interview practice, open docs/INTERVIEW.md.
+
+Optional connected mode
+Stop any existing server with Ctrl+C. Run start-connected.bat.
+When prompted, enter a Slack webhook and then a Groq key. Press Enter to skip either.
+Visit http://127.0.0.1:8765 manually. A Slack export will post a real message after confirmation.
+For a simulation without Python, open docs/index.html.

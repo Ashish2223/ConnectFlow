@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConnectFlow · Operations</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMzMTViZTgiLz4KPHBhdGggZD0iTTEwIDEyaDZhNSA1IDAgMCAxIDUgNXY2YTUgNSAwIDAgMCA1IDVoNE0xMCAyOGg1YTUgNSAwIDAgMCA1LTV2LTZhNSA1IDAgMCAxIDUtNWg1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIi8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEyIiByPSIzLjMiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjI4IiByPSIzLjMiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEyIiByPSIzLjMiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjI4IiByPSIzLjMiLz48L2c+PC9zdmc+Cg==">
+<style>:root{--ink:#172442;--muted:#62708b;--line:#e1e6f0;--blue:#2c55dc;--paper:#f5f7fb;--soft:#edf2ff;--green:#04785e;--red:#b33341;--amber:#925307}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 "Segoe UI",Inter,Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:29px;letter-spacing:-1px;line-height:1.25}
+h2{font-size:18px;letter-spacing:-.45px}
+h3{font-size:15px;letter-spacing:-.2px}
+small,.small{font-size:12px;color:var(--muted)}
+p{color:var(--muted)}
+a{color:var(--blue);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,a,summary{touch-action:manipulation}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #d5ddea;font-size:13px;font-weight:600;padding:10px 15px;border-radius:9px;line-height:1.4;transition:background .15s}
+button:hover,.btn:hover{background:#f3f6ff;color:var(--blue)}
+button:disabled{cursor:wait;opacity:.6}
+.primary,.primary:hover{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 4px #203c8d1a}
+.primary:hover{background:#1c43c7}
+.iconbtn{border:0;background:transparent;padding:6px;color:var(--muted)}
+:focus-visible{outline:3px solid #7097ff;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1232px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,nav a,.mode,.row,.title,.tools,.group,.tabs,.stat,.hint,.name{display:flex;align-items:center}
+.bar{gap:20px;min-height:70px}
+.brand{font-size:21px;letter-spacing:-.9px;gap:10px;font-weight:750;color:var(--ink)}
+nav{margin-left:4%;gap:26px;align-self:stretch}
+nav a,.tabs button{height:100%;border:none;border-bottom:3px solid transparent;color:var(--muted);gap:8px;font-weight:600;padding:3px 2px 0;font-size:13px;border-radius:0}
+nav a:hover,.tabs button:hover{color:var(--blue);background:transparent}
+nav .active,.tabs .active{border-bottom-color:var(--blue);color:var(--blue)}
+.mode{margin-left:auto;gap:8px;color:#495c74;font-size:12px;font-weight:600}
+.mode i{width:7px;height:7px;border-radius:50%;background:#13a17c;box-shadow:0 0 0 4px #e4f7ef}
+.avatar,.glyph,.initial{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#e6ebff;color:#344693;font-size:12px;font-weight:700;flex:none}
+main.wrap{padding:31px 0 60px}
+.title,.row,.tools{justify-content:space-between;gap:12px}
+.title{margin-bottom:24px}
+.title p{margin-top:5px;font-size:13px}
+.group{gap:10px}
+.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #142a5504;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{gap:15px;padding:17px 20px}
+.stat b{display:block;font-size:25px;line-height:1.2;margin-top:3px;letter-spacing:-.5px}
+.stat small{font-size:13px;font-weight:500}
+.glyph{width:43px;height:43px;border-radius:12px;color:var(--blue);background:var(--soft)}
+.glyph svg{width:22px;height:22px}
+.review{background:#fff4da;color:var(--amber)}
+.done{background:#e1f7ee;color:var(--green)}
+.failed{background:#ffeaec;color:var(--red)}
+.skipped,.declined{background:#edf0f6;color:#54617b}
+.split{display:grid;grid-template-columns:minmax(340px,32.5%) minmax(0,1fr);gap:20px;align-items:start}
+.queue{overflow:hidden}
+.qhead{padding:18px}
+.qhead .row{margin-bottom:14px}
+input,textarea,select{padding:10px 12px;width:100%;min-width:0;border-radius:8px;border:1px solid #d7dfeb;background:#fff;font-size:14px;font-weight:400}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#75839a}
+.search{position:relative;flex:1}
+.search svg{position:absolute;top:10px;left:10px;color:var(--muted);width:16px}
+.search input{padding:8px 6px 8px 32px;background:#fafbfe;font-size:13px}
+.tools select{width:105px;font-size:13px;padding:8px}
+.tools{gap:8px}
+#list{overflow:auto;max-height:630px}
+.entry{width:100%;text-align:left;display:block;border:none;border-radius:0;border-top:1px solid var(--line);padding:16px 18px;font-weight:400;color:var(--ink)}
+.entry.selected{background:#f0f5ff;box-shadow:inset 3px 0 var(--blue)}
+.entry .row+.row{margin-top:8px}
+.entry b{font-size:14px}
+.entry small{font-size:12px}
+.badge{display:inline-flex;gap:6px;border-radius:25px;align-items:center;padding:4px 9px;white-space:nowrap;font-size:11px;font-weight:600;line-height:1.4}
+.badge:before{content:"";background:currentColor;width:6px;height:6px;border-radius:50%}
+.name{gap:11px}
+.initial{width:39px;height:39px;background:#edeaff;color:#6444b4}
+.detailhead{padding:21px 24px 0}
+.detailhead h2{font-size:20px}
+.detailhead p{font-size:13px;margin-top:2px}
+.tabs{gap:24px;height:48px;margin-top:7px}
+.tabs button{font-size:13px}
+.body{padding:21px 24px;border-top:1px solid var(--line)}
+.case{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.case .group{align-items:start;padding:16px}
+.case p,.out p{margin-top:4px;font-size:14px;color:#4c5a72;white-space:pre-line;overflow-wrap:anywhere}
+.case .tools{padding:11px 16px;background:#f8f9fc;border-top:1px solid var(--line);font-size:12px;flex-wrap:wrap;color:#455573}
+.case .tools span{display:flex;align-items:center;gap:6px}
+.case .tools svg{width:15px}
+.section{margin:21px 0 12px}
+.steps{display:flex;align-items:start;margin:16px 0 22px;justify-content:center}
+.node{position:relative;display:grid;justify-items:center;gap:7px;font-size:12px;color:#61708a;flex:1;text-align:center;min-width:0}
+.node .glyph{background:white;border:1px solid #dae1ed;color:inherit;border-radius:50%;width:39px;height:39px;position:relative;z-index:1}
+.node svg{width:19px}
+.node:not(:first-child):before{content:"";position:absolute;top:19px;right:50%;width:100%;border-top:1px dashed #c4cede}
+.node.ok:before,.node.current:before{border-top:2px solid #8bd3bb}
+.ok .glyph{color:var(--green);background:#e1f7ef;border-color:#c9f0e3}
+.current .glyph{background:var(--soft);border-color:var(--blue);box-shadow:0 0 0 4px #f1f4ff}
+.current{color:var(--blue);font-weight:600}
+.broken .glyph{background:#fff1f1;border-color:#f0b6b8;color:var(--red)}
+.out{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.out details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;padding:12px 14px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary small{margin-left:auto;font-weight:400}
+summary>svg:first-child{color:#576f99}
+summary>svg:last-child{width:16px;transition:transform .15s}
+details[open] summary>svg:last-child{transform:rotate(180deg)}
+.out p{font-size:13px;margin:0 16px 16px 42px}
+.foot{border-top:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;padding:17px 24px;align-items:center;flex-wrap:wrap}
+.hint{gap:7px;color:var(--muted);font-size:12px}
+.hint svg{width:15px}
+.empty{padding:32px 16px;text-align:center;color:var(--muted)}
+.logs .row{justify-content:flex-start;padding:12px 0;align-items:start;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.logs small{font-variant-numeric:tabular-nums;min-width:72px}
+.logs svg{color:var(--blue)}
+pre{padding:17px;border-radius:10px;background:#1b2741;color:#e0e9ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:22px;overflow-wrap:anywhere}
+.card h2{margin:15px 0 5px}
+.card p{font-size:13px;margin-bottom:17px}
+.card .hint{margin:10px 0}
+.card .primary{margin-top:16px}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label,legend{display:block;font-weight:600;font-size:13px}
+label>input,label>select,label>textarea{display:block;margin-top:6px}
+form{display:grid;gap:17px}
+fieldset{margin:0;border:none;padding:0}
+fieldset label{display:flex;align-items:center;gap:9px;font-weight:400;margin-top:9px}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+dialog{padding:24px;width:min(490px,93%);border:none;border-radius:16px;box-shadow:0 20px 80px #121f4b30;color:var(--ink)}
+dialog::backdrop{background:#131f4266}
+dialog .row{margin-bottom:18px}
+.error{font-weight:500;color:var(--red)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 18px;color:white;background:#162849;border-radius:10px;z-index:4;max-width:95%;width:max-content}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th,td{padding:14px 20px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);background:#fafbfe;font-weight:600}
+td{min-width:115px;white-space:pre-line;overflow-wrap:anywhere}
+td:last-child{min-width:240px}
+tr:last-child td{border-bottom:0}
+@media(max-width:1020px){
+.bar{gap:12px}nav{gap:16px;margin-left:1%}.stat{padding:14px;gap:10px}.stat small{font-size:12px}
+.split{grid-template-columns:310px minmax(0,1fr);gap:13px}.wrap{width:95%}.body,.foot{padding:16px}.detailhead{padding:16px 16px 0}.entry,.qhead{padding:14px}.cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+.bar{flex-wrap:wrap;padding-top:14px;gap:7px 16px}nav{order:4;width:100%;height:45px;justify-content:space-between;margin:0;gap:4px}nav a{font-size:12px;gap:5px}
+.split,.builder{grid-template-columns:1fr}.wrap{width:92%}#list{max-height:181px}.entry{padding:10px 15px}.entry .row+.row{margin-top:4px}
+.qhead{display:flex;align-items:center;gap:8px}.qhead .row{margin:0}.qhead h2{font-size:14px}.qhead .tools{flex:1}
+.stats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}.stat{padding:10px 14px}.stat b{font-size:21px}
+main.wrap{padding-top:21px}.title{margin-bottom:17px}.title p{display:none}h1{font-size:24px}
+}
+@media(max-width:560px){
+.cards{grid-template-columns:1fr}.brand{font-size:18px}.brand img{width:28px;height:28px}.mode{font-size:11px}.avatar{width:30px;height:30px}
+nav a svg{display:none}nav a{font-size:13px}.stat .glyph{width:32px;height:32px}.glyph svg{width:17px}.stat{padding:10px;gap:9px}
+.title button{padding:9px 11px}.qhead h2{display:none}.tabs{gap:17px}.case .tools{gap:8px}
+.detailhead h2{font-size:17px}.detailhead p{font-size:12px}.node{font-size:10px}.node .glyph{width:33px;height:33px}.node:not(:first-child):before{top:16px}.foot .group{width:100%}.foot button{flex:1}
+.case .group{padding:12px}.case p{font-size:13px}.initial{width:31px;height:31px;font-size:11px}.case .tools{padding:10px 12px}.body{padding:13px}.tools select{width:97px}
+}
+</style>
+
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#runs" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMzMTViZTgiLz4KPHBhdGggZD0iTTEwIDEyaDZhNSA1IDAgMCAxIDUgNXY2YTUgNSAwIDAgMCA1IDVoNE0xMCAyOGg1YTUgNSAwIDAgMCA1LTV2LTZhNSA1IDAgMCAxIDUtNWg1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIi8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEyIiByPSIzLjMiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjI4IiByPSIzLjMiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEyIiByPSIzLjMiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjI4IiByPSIzLjMiLz48L2c+PC9zdmc+Cg==" width="34" height="34" alt="">ConnectFlow</a>
+  <nav aria-label="Workspace" id="nav"></nav>
+  <div class="mode"><i></i>Offline demo</div><span class="avatar" title="Ashish · Local operator">AH</span>
+</div></header>
+<main class="wrap" id="main"><p>Loading workspace…</p></main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths = {
+ runs:'M3 4h18v16H3z M3 9h18 M9 9v11',
+ workflows:'M3 3h6v6H3z M15 15h6v6h-6z M9 6h7a2 2 0 0 1 2 2v7 M14 11l4 4 4-4',
+ connectors:'M8 4v5m8-5v5M5 9h14v2a7 7 0 0 1-14 0z M12 18v4',
+ inbox:'M4 4h16l2 11v5H2v-5z M2 15h6l2 2h4l2-2h6',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2',
+ check:'M5 12l5 5L20 7',
+ done:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 12l3 3 5-6',
+ failed:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7v6m0 4v.1',
+ repeat:'M20 7v5h-5 M20 12a8 8 0 1 0-2 6',
+ plus:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18L18 6',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ box:'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+ ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 8v1m0 3v1m0 3v.1',
+ notify:'M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7 M10 20q2 2 4 0',
+ draft:'M3 5h18v14H3z M3 6l9 7 9-7',
+ down:'M6 9l6 6 6-6',
+ shield:'M12 2l9 4v6q-1 7-9 10-8-3-9-10V6z M8 12l3 3 5-6',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ star:'M10 4l2.5 7L19 13l-6.5 2L10 22l-2.5-7L1 13l6.5-2zM19 2v6M16 5h6',
+};
+const icon = key => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[key]+'"/></svg>';
+const names={runs:'Runs',workflows:'Workflows',connectors:'Integrations',inbox:'Outbox'};
+const actions={ticket:'Create support ticket',notify:'Notify logistics',draft:'Draft customer reply'};
+const short={ticket:'Ticket',notify:'Alert',draft:'Draft'};
+const statuses={review:'In review',done:'Completed',failed:'Failed',skipped:'Skipped',declined:'Declined'};
+const time = str => new Date(str).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const badge = status => '<span class="badge '+status+'">'+statuses[status]+'</span>';
+const glyph = (key,cl='') => '<span class="glyph '+cl+'">'+icon(key)+'</span>';
+const heading = (title,desc,btn='')=>'<div class="title"><div><h1>'+title+'</h1><p>'+desc+'</p></div>'+btn+'</div>';
+const button = (action,text,key='',cl='',id='')=>'<button type="button" class="'+cl+'" data-act="'+action+'" data-id="'+id+'">'+(key?icon(key):'')+text+'</button>';
+const empty = msg=>'<p class="empty">'+msg+'</p>';
+let state, page='runs', current=0, tab='Overview', query='', filter='', toastTimer, busy=false;
+let draftSource='Manual';
+
+// Browser-only demo adapter. Runs and receipts live only in this page.
+const snapshot = {"workflows": [{"name": "Delivery recovery", "condition": "delayed", "steps": ["ticket", "notify", "draft"], "id": 1}, {"name": "Order follow-up", "condition": "all", "steps": ["ticket", "draft"], "id": 2}, {"name": "Logistics alert", "condition": "delayed", "steps": ["notify"], "id": 3}], "runs": [{"id": 7, "event": {"order_id": "CF-1042", "message": "My headphones were supposed to arrive yesterday. The tracking page hasn\u2019t changed. Can you check with the courier?", "workflow_id": 1, "fault": "none", "event_id": "sample-1042"}, "order": {"name": "Mira Shah", "product": "Wireless headphones", "state": "Delayed", "eta": "3 Jan"}, "workflow": {"name": "Delivery recovery", "condition": "delayed", "steps": ["ticket", "notify", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.966+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.966+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.966+00:00", "message": "Waiting for operator approval"}], "status": "review", "receipts": {}, "outputs": {"ticket": "CF-1042 \u00b7 Wireless headphones \u00b7 Delayed\nMy headphones were supposed to arrive yesterday. The tracking page hasn\u2019t changed. Can you check with the courier?", "notify": "#logistics \u00b7 Please check CF-1042. Delayed. Current estimate is 3 Jan.", "draft": "Hi Mira, Sorry for the delay. Your wireless headphones is expected on 3 Jan. We\u2019ll keep you updated about order CF-1042."}}, {"id": 6, "event": {"order_id": "CF-1044", "message": "Can someone check the revised arrival date?", "workflow_id": 2, "fault": "none", "event_id": "sample-1044"}, "order": {"name": "Rohan Mehta", "product": "USB-C hub", "state": "Delayed", "eta": "4 Jan"}, "workflow": {"name": "Order follow-up", "condition": "all", "steps": ["ticket", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.866+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.866+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.866+00:00", "message": "Waiting for operator approval"}], "status": "review", "receipts": {}, "outputs": {"ticket": "CF-1044 \u00b7 USB-C hub \u00b7 Delayed\nCan someone check the revised arrival date?", "notify": "#logistics \u00b7 Please check CF-1044. Delayed. Current estimate is 4 Jan.", "draft": "Hi Rohan, Sorry for the delay. Your usb-c hub is expected on 4 Jan. We\u2019ll keep you updated about order CF-1044."}}, {"id": 5, "event": {"order_id": "CF-1045", "message": "My laptop stand is still missing.", "workflow_id": 1, "fault": "timeout", "event_id": "sample-1045"}, "order": {"name": "Isha Rao", "product": "Laptop stand", "state": "Delayed", "eta": "2 Jan"}, "workflow": {"name": "Delivery recovery", "condition": "delayed", "steps": ["ticket", "notify", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.780+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.780+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.780+00:00", "message": "Waiting for operator approval"}, {"time": "2026-12-29T06:04:01.782+00:00", "message": "Operator approved"}, {"time": "2026-12-29T06:04:01.787+00:00", "message": "Support ticket \u00b7 HTTP 504 \u00b7 Acknowledgement lost after commit"}, {"time": "2026-12-29T06:04:01.787+00:00", "message": "Automatic retry 1 of 2"}, {"time": "2026-12-29T06:04:01.849+00:00", "message": "Support ticket saved \u00b7 RC-0005"}, {"time": "2026-12-29T06:04:01.855+00:00", "message": "Logistics alert saved \u00b7 RC-0006"}, {"time": "2026-12-29T06:04:01.859+00:00", "message": "Reply draft saved \u00b7 RC-0007"}, {"time": "2026-12-29T06:04:01.859+00:00", "message": "Workflow completed"}], "status": "done", "receipts": {"ticket": "RC-0005", "notify": "RC-0006", "draft": "RC-0007"}, "outputs": {"ticket": "CF-1045 \u00b7 Laptop stand \u00b7 Delayed\nMy laptop stand is still missing.", "notify": "#logistics \u00b7 Please check CF-1045. Delayed. Current estimate is 2 Jan.", "draft": "Hi Isha, Sorry for the delay. Your laptop stand is expected on 2 Jan. We\u2019ll keep you updated about order CF-1045."}}, {"id": 4, "event": {"order_id": "CF-1046", "message": "My parcel is two days late. Please follow up.", "workflow_id": 1, "fault": "outage", "event_id": "sample-1046"}, "order": {"name": "Neil Das", "product": "Mechanical keyboard", "state": "Delayed", "eta": "5 Jan"}, "workflow": {"name": "Delivery recovery", "condition": "delayed", "steps": ["ticket", "notify", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.592+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.592+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.592+00:00", "message": "Waiting for operator approval"}, {"time": "2026-12-29T06:04:01.595+00:00", "message": "Operator approved"}, {"time": "2026-12-29T06:04:01.600+00:00", "message": "Support ticket saved \u00b7 RC-0004"}, {"time": "2026-12-29T06:04:01.605+00:00", "message": "Logistics alert \u00b7 HTTP 503 \u00b7 Connector offline"}, {"time": "2026-12-29T06:04:01.605+00:00", "message": "Automatic retry 1 of 2"}, {"time": "2026-12-29T06:04:01.666+00:00", "message": "Logistics alert \u00b7 HTTP 503 \u00b7 Connector offline"}, {"time": "2026-12-29T06:04:01.666+00:00", "message": "Automatic retry 2 of 2"}, {"time": "2026-12-29T06:04:01.772+00:00", "message": "Logistics alert \u00b7 HTTP 503 \u00b7 Connector offline"}, {"time": "2026-12-29T06:04:01.772+00:00", "message": "Paused \u00b7 retry available"}], "status": "failed", "receipts": {"ticket": "RC-0004"}, "outputs": {"ticket": "CF-1046 \u00b7 Mechanical keyboard \u00b7 Delayed\nMy parcel is two days late. Please follow up.", "notify": "#logistics \u00b7 Please check CF-1046. Delayed. Current estimate is 5 Jan.", "draft": "Hi Neil, Sorry for the delay. Your mechanical keyboard is expected on 5 Jan. We\u2019ll keep you updated about order CF-1046."}}, {"id": 3, "event": {"order_id": "CF-1047", "message": "I need the backpack before my trip.", "workflow_id": 3, "fault": "none", "event_id": "sample-1047"}, "order": {"name": "Sara Joshi", "product": "Travel backpack", "state": "Delayed", "eta": "4 Jan"}, "workflow": {"name": "Logistics alert", "condition": "delayed", "steps": ["notify"]}, "log": [{"time": "2026-12-29T06:04:01.584+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.584+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.584+00:00", "message": "Waiting for operator approval"}, {"time": "2026-12-29T06:04:01.586+00:00", "message": "Operator approved"}, {"time": "2026-12-29T06:04:01.590+00:00", "message": "Logistics alert saved \u00b7 RC-0003"}, {"time": "2026-12-29T06:04:01.590+00:00", "message": "Workflow completed"}], "status": "done", "receipts": {"notify": "RC-0003"}, "outputs": {"ticket": "CF-1047 \u00b7 Travel backpack \u00b7 Delayed\nI need the backpack before my trip.", "notify": "#logistics \u00b7 Please check CF-1047. Delayed. Current estimate is 4 Jan.", "draft": "Hi Sara, Sorry for the delay. Your travel backpack is expected on 4 Jan. We\u2019ll keep you updated about order CF-1047."}}, {"id": 2, "event": {"order_id": "CF-1043", "message": "Could you check the tracking status?", "workflow_id": 1, "fault": "none", "event_id": "sample-1043"}, "order": {"name": "Kabir Singh", "product": "Desk lamp", "state": "In transit", "eta": "2 Jan"}, "workflow": {"name": "Delivery recovery", "condition": "delayed", "steps": ["ticket", "notify", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.579+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.579+00:00", "message": "Order lookup \u00b7 In transit"}, {"time": "2026-12-29T06:04:01.579+00:00", "message": "Condition did not match \u00b7 no actions taken"}], "status": "skipped", "receipts": {}, "outputs": {"ticket": "CF-1043 \u00b7 Desk lamp \u00b7 In transit\nCould you check the tracking status?", "notify": "#logistics \u00b7 Please check CF-1043. In transit. Current estimate is 2 Jan.", "draft": "Hi Kabir, Your desk lamp is expected on 2 Jan. We\u2019ll keep you updated about order CF-1043."}}, {"id": 1, "event": {"order_id": "CF-1048", "message": "Can you check when the charger will arrive?", "workflow_id": 2, "fault": "none", "event_id": "sample-1048"}, "order": {"name": "Aarav Patil", "product": "Portable charger", "state": "Delayed", "eta": "3 Jan"}, "workflow": {"name": "Order follow-up", "condition": "all", "steps": ["ticket", "draft"]}, "log": [{"time": "2026-12-29T06:04:01.555+00:00", "message": "Complaint received"}, {"time": "2026-12-29T06:04:01.555+00:00", "message": "Order lookup \u00b7 Delayed"}, {"time": "2026-12-29T06:04:01.555+00:00", "message": "Waiting for operator approval"}, {"time": "2026-12-29T06:04:01.557+00:00", "message": "Operator approved"}, {"time": "2026-12-29T06:04:01.569+00:00", "message": "Support ticket saved \u00b7 RC-0001"}, {"time": "2026-12-29T06:04:01.573+00:00", "message": "Reply draft saved \u00b7 RC-0002"}, {"time": "2026-12-29T06:04:01.573+00:00", "message": "Workflow completed"}], "status": "done", "receipts": {"ticket": "RC-0001", "draft": "RC-0002"}, "outputs": {"ticket": "CF-1048 \u00b7 Portable charger \u00b7 Delayed\nCan you check when the charger will arrive?", "notify": "#logistics \u00b7 Please check CF-1048. Delayed. Current estimate is 3 Jan.", "draft": "Hi Aarav, Sorry for the delay. Your portable charger is expected on 3 Jan. We\u2019ll keep you updated about order CF-1048."}}], "deliveries": [{"id": 7, "run": 5, "step": "draft", "body": "Hi Isha, Sorry for the delay. Your laptop stand is expected on 2 Jan. We\u2019ll keep you updated about order CF-1045."}, {"id": 6, "run": 5, "step": "notify", "body": "#logistics \u00b7 Please check CF-1045. Delayed. Current estimate is 2 Jan."}, {"id": 5, "run": 5, "step": "ticket", "body": "CF-1045 \u00b7 Laptop stand \u00b7 Delayed\nMy laptop stand is still missing."}, {"id": 4, "run": 4, "step": "ticket", "body": "CF-1046 \u00b7 Mechanical keyboard \u00b7 Delayed\nMy parcel is two days late. Please follow up."}, {"id": 3, "run": 3, "step": "notify", "body": "#logistics \u00b7 Please check CF-1047. Delayed. Current estimate is 4 Jan."}, {"id": 2, "run": 1, "step": "draft", "body": "Hi Aarav, Sorry for the delay. Your portable charger is expected on 3 Jan. We\u2019ll keep you updated about order CF-1048."}, {"id": 1, "run": 1, "step": "ticket", "body": "CF-1048 \u00b7 Portable charger \u00b7 Delayed\nCan you check when the charger will arrive?"}], "orders": {"CF-1042": ["Mira Shah", "Wireless headphones", "Delayed", "3 Jan"], "CF-1043": ["Kabir Singh", "Desk lamp", "In transit", "2 Jan"], "CF-1044": ["Rohan Mehta", "USB-C hub", "Delayed", "4 Jan"], "CF-1045": ["Isha Rao", "Laptop stand", "Delayed", "2 Jan"], "CF-1046": ["Neil Das", "Mechanical keyboard", "Delayed", "5 Jan"], "CF-1047": ["Sara Joshi", "Travel backpack", "Delayed", "4 Jan"], "CF-1048": ["Aarav Patil", "Portable charger", "Delayed", "3 Jan"]}, "ai": false, "slack": false};
+function reject(reason){throw new Error(reason)}
+function record(run,message){run.log.push({time:new Date().toISOString(),message})}
+async function api(path, body){
+  if(path==='state') return snapshot;
+  if(path==='preview'){
+    const text=body.prompt.toLowerCase();
+    const steps=[];
+    if(/ticket|case|helpdesk/.test(text))steps.push('ticket');
+    if(/notify|alert|ping|slack|inform|notification/.test(text))steps.push('notify');
+    if(/reply|respond|response|draft/.test(text))steps.push('draft');
+    if(!steps.length||/\b(no|never|not|delete|cancel|refund|without|except|skip|don.t)\b/.test(text))
+      reject('Try “For delayed orders, create a ticket and notify logistics.”');
+    return {steps,condition:/delay|late|overdue/.test(text)?'delayed':'all',source:'Local rules'};
+  }
+  if(path==='workflows'){
+    if(body.name.trim().length<2)reject('Please enter a name.');
+    snapshot.workflows.push({...body,id:snapshot.workflows.length+1});
+    return;
+  }
+  if(path==='runs'){
+    if(body.message.trim().length<3)reject('Please enter a complaint.');
+    const workflow=snapshot.workflows.find(w=>w.id===(body.workflow_id||1));
+    const [name,product,state,eta]=snapshot.orders[body.order_id];
+    const run={event:body,workflow,id:snapshot.runs[0].id+1,order:{name,product,state,eta},receipts:{},log:[],
+      status:workflow.condition==='delayed'&&state!=='Delayed'?'skipped':'review',
+      outputs:{ticket:body.order_id+' · '+product+' · '+state+'\n'+body.message,
+        notify:'#logistics · Please check '+body.order_id+'. '+state+'. Current estimate is '+eta+'.',
+        draft:'Hi '+name.split(' ')[0]+', your '+product.toLowerCase()+' is expected on '+eta+'.'}};
+    record(run,'Complaint received');record(run,'Order lookup · '+state);
+    record(run,run.status==='review'?'Waiting for operator approval':'Condition did not match · no actions taken');
+    snapshot.runs.unshift(run);
+    return run;
+  }
+  const [,id,action]=path.split('/');
+  const run=snapshot.runs.find(r=>r.id===Number(id));
+  if(!run||run.status!==(action==='retry'?'failed':'review'))reject('Action unavailable.');
+  if(action==='decline'){run.status='declined';record(run,'Operator declined');return run}
+  record(run,action==='retry'?'Operator resumed run':'Operator approved');
+  for(const step of run.workflow.steps){
+    if(run.receipts[step])continue;
+    if(step==='notify'&&run.event.fault==='outage'&&action!=='retry'){
+      record(run,'Simulated HTTP 503 · automatic retries exhausted');
+      record(run,'Paused · retry available');run.status='failed';return run;
+    }
+    const receipt=snapshot.deliveries.length+1;
+    snapshot.deliveries.unshift({id:receipt,step,run:run.id,body:run.outputs[step]});
+    if(run.event.fault==='timeout'&&!Object.keys(run.receipts).length)
+      record(run,'Simulated lost confirmation · automatic retry reused the receipt');
+    run.receipts[step]='RC-'+String(receipt).padStart(4,'0');
+    record(run,actions[step]+' · '+run.receipts[step]);
+  }
+  run.status='done';record(run,'Workflow completed');return run;
+}
+function toast(msg){
+  $('toast').textContent=msg;
+  $('toast').hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,4100);
+}
+function showError(error){
+  if($('modal').open) $('dialog-error').textContent=error.message;
+  else toast(error.message);
+}
+function render(){
+  page=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'runs';
+  $('nav').innerHTML=Object.entries(names).map(([key,title])=>
+    '<a href="#'+key+'" '+(key===page?'class="active" aria-current="page"':'')+'>'+icon(key)+title+'</a>').join('');
+  ({runs:showRuns,workflows:showFlows,connectors:showConnectors,inbox:showOutbox})[page]();
+}
+async function refresh(){
+  state=await api('state');
+  render();
+}
+function showRuns(){
+  const counts=[['Recent runs','runs',''],['Awaiting review','clock','review'],['Completed','done','done'],['Failed','failed','failed']];
+  $('main').innerHTML=heading('Workflow runs','Offline simulation · Refresh the page to restore sample data.',
+    button('new','New run','plus','primary'))+
+    '<div class="stats">'+counts.map(([title,key,status])=>
+      '<div class="stat">'+glyph(key,status)+'<div><small>'+title+'</small><b>'+
+      state.runs.filter(r=>!status||r.status===status).length+'</b></div></div>').join('')+'</div>'+
+    '<div class="split"><section class="panel queue"><div class="qhead"><div class="row"><h2>Run queue</h2>'+
+    '<button class="iconbtn" data-act="refresh" aria-label="Refresh queue" title="Refresh queue">'+icon('repeat')+'</button></div>'+
+    '<div class="tools"><div class="search">'+icon('search')+'<input type="search" id="search" aria-label="Search runs" placeholder="Search runs" value="'+esc(query)+'"></div>'+
+    '<select id="filter" aria-label="Filter by status"><option value="">All states</option>'+
+    Object.entries(statuses).map(([key,title])=>'<option value="'+key+'">'+title+'</option>').join('')+
+    '</select></div></div><div id="list"></div></section><section class="panel" id="detail"></section></div>';
+  $('filter').value=filter;
+  $('search').oninput=e=>{query=e.target.value;listRuns()};
+  $('filter').onchange=e=>{filter=e.target.value;listRuns()};
+  listRuns();
+}
+function listRuns(){
+  const found=state.runs.filter(r=>(!filter||r.status===filter)&&
+    [r.id,r.event.order_id,r.event.message,r.order.name,r.workflow.name,r.event.event_id].join(' ').toLowerCase().includes(query.toLowerCase().trim()));
+  if(!found.some(r=>r.id===current)){current=found[0]?.id||0;tab='Overview'}
+  $('list').innerHTML=found.map(r=>'<button data-act="select" data-id="'+r.id+'" class="entry '+(current===r.id?'selected':'')+'" aria-pressed="'+(current===r.id)+'">'+
+    '<span class="row"><b>'+esc(r.order.name)+'</b>'+badge(r.status)+'</span>'+
+    '<span class="row"><small>'+esc(r.workflow.name)+'</small><small>'+esc(r.event.order_id)+'</small></span></button>').join('')||empty('No matching runs.');
+  detail();
+}
+function detail(){
+  const r=state.runs.find(r=>r.id===current);
+  if(!r){$('detail').innerHTML=empty('Try another filter or start a new run.');return}
+  const o=r.order, e=r.event, steps=r.workflow.steps, waiting=r.status==='review';
+  const nodes=[['inbox','Intake','ok'],['box','Order','ok'],['shield','Approval',waiting?'current':
+    ['declined','skipped'].includes(r.status)?'':'ok'],...steps.map((key,i)=>[key,short[key],
+    r.receipts[key]?'ok':r.status==='failed'&&i===Object.keys(r.receipts).length?'broken':''])];
+  const overview='<div class="case"><div class="group"><span class="initial">'+esc(o.name.split(' ').map(x=>x[0]).join(''))+
+    '</span><div><h3>'+esc(o.name)+'</h3><p>'+esc(e.message)+'</p></div></div><div class="tools">'+
+    '<span>'+icon('box')+esc(o.product)+'</span><span>'+icon('clock')+esc(o.state)+' · ETA '+esc(o.eta)+'</span></div></div>'+
+    '<div class="row section"><h3>Workflow progress</h3><small>'+Object.keys(r.receipts).length+' of '+steps.length+' actions</small></div>'+
+    '<div class="steps">'+nodes.map(([k,title,cl])=>'<div class="node '+cl+'">'+glyph(k)+title+'</div>').join('')+'</div>'+
+    (r.status==='skipped'?'<p>The order is on time. This workflow only handles delayed orders.</p>':
+    '<h3 class="section">'+(waiting?'Proposed actions':r.status==='declined'?'Declined actions':'Action details')+'</h3><div class="out">'+
+    steps.map(key=>'<details><summary>'+icon(key)+actions[key]+'<small>'+(r.receipts[key]||'Preview')+'</small>'+icon('down')+'</summary><p>'+esc(r.outputs[key])+'</p></details>').join('')+'</div>');
+  const logs='<div class="logs">'+r.log.map(entry=>'<div class="row">'+icon('clock')+'<small>'+time(entry.time)+'</small><span>'+esc(entry.message)+'</span></div>').join('')+'</div>';
+  let footer=button('openOutbox','View outbox','inbox');
+  let text='Saved to the local sandbox';
+  if(state.slack && r.status==='done' && r.receipts.notify){
+    if(!r.slack)footer+=button('slack','Export to Slack','notify','',r.id);
+    else text='Slack export · '+esc(r.slack);
+  }
+  if(waiting){
+    footer=button('decline','Decline')+button('approve','Approve & run','check','primary');
+    text='Sandbox only · No messages leave this app';
+  }else if(r.status==='failed'){
+    footer=button('retry','Retry failed step','repeat','primary');
+    text='Simulated outage · Retry resumes at the first unfinished step';
+  }else if(!Object.keys(r.receipts).length){
+    text='No actions executed';footer=button('new','New run','plus');
+  }
+  $('detail').innerHTML='<div class="detailhead"><div class="row"><h2>'+esc(r.workflow.name)+'</h2>'+badge(r.status)+'</div>'+
+    '<p>Run #'+String(r.id).padStart(4,'0')+' &nbsp; / &nbsp; Order '+esc(e.order_id)+'</p><div class="tabs">'+
+    ['Overview','Activity log','Event data'].map(t=>button('tab',t,'',t===tab?'active':'',t)).join('')+'</div></div>'+
+    '<div class="body">'+(tab==='Overview'?overview:tab==='Activity log'?logs:'<pre>'+esc(JSON.stringify(r,null,2))+'</pre>')+'</div>'+
+    '<div class="foot"><span class="hint">'+icon('shield')+text+'</span><div class="group">'+footer+'</div></div>';
+}
+function showFlows(){
+  $('main').innerHTML=heading('Workflows','Choose a saved workflow or describe a new one.',button('builder','Build workflow','plus','primary'))+
+    '<section class="cards">'+state.workflows.map(w=>'<article class="panel card"><div class="row">'+glyph('workflows')+'<small>Workflow #'+w.id+'</small></div>'+
+    '<h2>'+esc(w.name)+'</h2><p>'+(w.condition==='all'?'All orders':'Delayed orders only')+' · Approval required</p>'+
+    w.steps.map(k=>'<div class="hint">'+icon(k)+actions[k]+'</div>').join('')+
+    button('new','Start run','plus','primary',w.id)+'</article>').join('')+'</section>';
+}
+function builder(){
+  draftSource='Manual';
+  $('main').innerHTML=heading('Build workflow','Start with a request, then review the exact rules before saving.',button('cancel','Cancel'))+
+    '<div class="builder"><section class="panel card"><form id="prompt">'+
+    '<div class="group">'+glyph('star')+'<h3>'+(state.groq?'Groq AI planner':state.ai?'OpenAI planner':'Local rule planner')+'</h3></div>'+
+    '<label>Describe the workflow<textarea name="prompt" rows="5" required minlength="3" maxlength="500">'+(state.groq?'If a parcel misses its promised arrival date, open a support case and prepare a customer response. Do not alert logistics.':'When a delivery is delayed, create a ticket, notify logistics and draft a customer reply.')+'</textarea></label>'+
+    '<small>'+(state.groq?'Generate sends only your instruction and the planning rules to Groq. Use fictional information. Check the proposal before saving.':state.ai?'OpenAI receives this instruction. Use fictional data. Local rules are the fallback.':
+    'Offline mode recognizes “delayed”, “ticket”, “notify” and “draft”. Review the result for unsupported conditions. AI planning is available in the Python edition.')+'</small>'+
+    '<button class="primary">'+icon('star')+'Generate proposal</button></form></section>'+
+    '<section class="panel card"><form id="save"><div class="row"><h3>Review & save</h3><small id="source">Manual</small></div>'+
+    '<label>Workflow name<input name="name" required minlength="2" maxlength="55" placeholder="e.g. Priority delivery"></label>'+
+    '<label>Run for<select name="condition"><option value="delayed">Delayed orders only</option><option value="all">All orders</option></select></label>'+
+    '<fieldset><legend>Actions after approval</legend>'+Object.entries(actions).map(([k,t])=>'<label><input type="checkbox" name="steps" value="'+k+'">'+t+'</label>').join('')+
+    '</fieldset><button class="primary">Save workflow</button></form></section></div>';
+}
+
+function showConnectors(){
+  $('main').innerHTML=heading('Integrations','The offline demo uses in-memory data.')+
+    '<section class="panel card"><h2>Offline simulation</h2><p>Order lookup, support tickets, team alerts and reply drafts are simulated locally. Refresh to restore the seven sample runs. No requests are sent.</p><p>The Python edition includes a webhook API, persistent storage, optional AI planning and manual Slack export.</p></section>';
+}
+function showOutbox(){
+  $('main').innerHTML=heading('Outbox','Sandbox receipts only. Check the activity log for any separate Slack export.',button('download','Export JSON','download'))+
+    '<div class="panel table"><table><thead><tr><th>Receipt</th><th>Run</th><th>Action</th><th>Saved content</th></tr></thead><tbody>'+
+    state.deliveries.map(d=>'<tr><td>RC-'+String(d.id).padStart(4,'0')+'</td><td>'+button('jump','#'+d.run,'','',d.run)+'</td><td>'+short[d.step]+'</td><td>'+esc(d.body)+'</td></tr>').join('')+
+    '</tbody></table>'+(state.deliveries.length?'':empty('No actions yet.'))+'</div>';
+}
+function newRun(id){
+  $('modal').innerHTML='<div class="row"><h2>New run</h2>'+button('close','Close','x','iconbtn')+'</div>'+
+    '<form id="create"><label>Workflow<select name="workflow_id">'+state.workflows.map(w=>'<option value="'+w.id+'" '+(w.id===Number(id)?'selected':'')+'>'+esc(w.name)+'</option>').join('')+'</select></label>'+
+    '<label>Sample order<select name="order_id">'+Object.entries(state.orders).map(([key,o])=>'<option value="'+key+'">'+key+' · '+esc(o[0])+' · '+esc(o[2])+'</option>').join('')+'</select></label>'+
+    '<label>Complaint<textarea name="message" rows="3" required minlength="3" maxlength="800">My order hasn’t arrived. Can you check the delivery date?</textarea></label>'+
+    '<label>Simulate a failure<select name="fault"><option value="none">None</option><option value="timeout">Lost confirmation · automatic retry</option><option value="outage">Logistics outage · manual recovery</option></select></label>'+
+    '<small>Use fictional data. Actions require approval. Orders outside the workflow condition will be skipped.</small>'+
+    '<div id="dialog-error" role="alert" class="error"></div><button class="primary">Create run</button></form>';
+  const f=$('create');
+  f.dataset.event='demo-'+Date.now();
+  f.elements.workflow_id.onchange=()=>{
+    const notify=state.workflows.find(w=>w.id===Number(f.elements.workflow_id.value)).steps.includes('notify');
+    f.elements.fault.options[2].disabled=!notify;
+    if(!notify&&f.elements.fault.value==='outage')f.elements.fault.value='none';
+  };
+  f.elements.workflow_id.onchange();
+  $('modal').showModal();
+}
+function jump(id){
+  current=Number(id);filter=query='';tab='Overview';
+  if(page==='runs')render();else location.hash='runs';
+}
+async function guard(btn,fn){
+  if(busy)return;
+  busy=true;btn.disabled=true;
+  try{await fn()}catch(error){showError(error)}finally{busy=false;btn.disabled=false}
+}
+document.addEventListener('click',event=>{
+  const btn=event.target.closest('[data-act]');
+  if(!btn)return;
+  const {act,id}=btn.dataset;
+  if(busy)return;
+  switch(act){
+    case 'slack':{
+      const run=state.runs.find(r=>r.id===Number(id));
+      if(confirm('Send this real message to the Slack channel configured on this computer?\n\n'+run.outputs.notify)){
+        guard(btn,async()=>{
+          try {await api('slack/'+id,{confirm:true});toast('Alert exported to Slack')}
+          finally {await refresh()}
+        });
+      }
+      break;
+    }
+    case 'select':
+      current=Number(id);tab='Overview';listRuns();
+      if(innerWidth<=820)$('detail').scrollIntoView({block:'start'});
+      break;
+    case 'tab':tab=id;detail();break;
+    case 'new':newRun(id);break;
+    case 'close':$('modal').close();break;
+    case 'builder':builder();break;
+    case 'cancel':render();break;
+    case 'jump':jump(id);break;
+    case 'openOutbox':location.hash='inbox';break;
+    case 'refresh':guard(btn,refresh);break;
+    case 'download':{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(state.deliveries,null,2)],{type:'application/json'}));
+      a.download='connectflow-outbox.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);break;
+    }
+    case 'approve':case 'decline':case 'retry':
+      guard(btn,async()=>{
+        const result=await api('runs/'+current+'/'+act,{});
+        filter='';tab='Activity log';
+        await refresh();
+        toast('Run #'+result.id+' · '+statuses[result.status]);
+      });
+  }
+});
+document.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.target, fields=new FormData(form), data=Object.fromEntries(fields);
+  guard(form.querySelector('button'),async()=>{
+    if(form.id==='create'){
+      const run=await api('runs',{...data,event_id:form.dataset.event,workflow_id:Number(data.workflow_id)});
+      $('modal').close();
+      state=await api('state');jump(run.id);
+      toast(run.status==='skipped'?'Order did not match the workflow condition.':'Ready for review');
+    }else if(form.id==='prompt'){
+      const target=$('save');
+      if(!target)return;
+      target.querySelectorAll('input[type=checkbox]').forEach(el=>el.checked=false);
+      draftSource='Manual';
+      $('source').textContent='Generating…';
+      let p;
+      try {p=await api('preview',data)}
+      catch(error){
+        if($('save')===target)$('source').textContent='No proposal';
+        throw error;
+      }
+      if($('save')!==target)return;
+      $('save').elements.condition.value=p.condition;
+      $('save').querySelectorAll('input[type=checkbox]').forEach(el=>el.checked=p.steps.includes(el.value));
+      draftSource=p.source;$('source').textContent=p.source;
+      toast('Proposal ready. Check the condition and actions.');
+    }else if(form.id==='save'){
+      const steps=fields.getAll('steps');
+      if(!steps.length)throw Error('Select at least one action.');
+      await api('workflows',{...data,steps,source:draftSource});
+      await refresh();toast('Workflow saved');
+    }
+  });
+});
+window.addEventListener('hashchange',()=>{if(state)render()});
+refresh().catch(err=>{$('main').textContent='Unable to load ConnectFlow. '+err.message});
+</script></body>
+</html>

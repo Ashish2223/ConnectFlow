@@ -1,0 +1,33 @@
+name: ConnectFlow checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt coverage
+      - run: python -m coverage run --source=app,engine,planner,publish,connectors,groq_planner -m unittest discover -s tests -v
+      - run: python -m coverage report --fail-under=80
+      - run: node --check web/app.js
+      - name: Browser and UI tests
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python run.py --no-browser &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8765/health
+          node tests/ui.mjs
+          python tests/browser_test.py
